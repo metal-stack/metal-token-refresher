@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"strings"
 	"time"
 
 	apiclient "github.com/metal-stack/api/go/client"
@@ -57,7 +58,7 @@ func (r *Refresher) RefreshSecret(ctx context.Context, ref TokenSecretKeyRef) er
 		return fmt.Errorf("key %q not found in secret %s/%s", ref.Key, ref.Namespace, ref.Name)
 	}
 
-	client, err := r.clientForToken(string(tok))
+	client, err := r.clientForToken(strings.TrimSpace(string(tok)))
 	if err != nil {
 		r.log.Error("failed to create a metal client for token", "error", err)
 		return err
